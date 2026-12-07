@@ -1,0 +1,64 @@
+---
+import ArticleEssayView from '../../components/ArticleEssayView.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { clientManuals, findClientBySlug, siteConfig } from '../../lib/catalog-store.ts';
+import { toApexUrl } from '../../lib/domain-anchor.ts';
+
+export function getStaticPaths() {
+  return clientManuals.map((c) => ({
+    params: { slug: c.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const doc = findClientBySlug(slug ?? '');
+if (!doc) {
+  throw new Error(`未找到客户端教程: ${slug}`);
+}
+
+const related = clientManuals
+  .filter((x) => x.slug !== doc.slug)
+  .slice(0, 4)
+  .map((x) => ({
+    title: x.title,
+    href: `/clients/${x.slug}/`,
+    category: x.category,
+  }));
+
+const articleSchema = [
+  {
+    '@type': 'Article',
+    headline: doc.title,
+    description: doc.summary,
+    dateModified: doc.updated_at,
+    datePublished: doc.updated_at,
+    mainEntityOfPage: toApexUrl(`/clients/${doc.slug}/`),
+    author: { '@type': 'Organization', name: siteConfig.site_name },
+  },
+];
+---
+
+<SpeedLabShell
+  title={`${doc.title} · ${siteConfig.site_name}`}
+  description={doc.summary}
+  canonicalPath={`/clients/${doc.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '客户端配置手册', href: '/clients/' },
+    { label: doc.title.split(' ')[0] },
+  ]}
+  anchorLinks={doc.sections.map((s, idx) => ({
+    id: `art-sec-${idx + 1}`,
+    label: `第 ${idx + 1} 节`,
+  }))}
+  schemas={articleSchema}
+>
+  <ArticleEssayView
+    doc={doc}
+    groupLabel="2027 客户端调优手册"
+    backHref="/clients/"
+    backLabel="返回客户端总览"
+    relatedItems={related}
+  />
+</SpeedLabShell>

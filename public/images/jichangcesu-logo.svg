@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="cesuGrad" x1="8" y1="8" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#026AA7"/>
+      <stop offset="100%" stop-color="#014F7D"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="#0E1F33"/>
+  <rect x="3" y="3" width="74" height="74" rx="15" stroke="url(#cesuGrad)" stroke-width="2.5"/>
+  <path d="M20 52A20 20 0 1 1 60 52" stroke="#2D5A7B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M20 52A20 20 0 0 1 46 33" stroke="#18A974" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 47L55 28" stroke="#F07B2D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="40" cy="47" r="5.5" fill="#FFFFFF"/>
+  <circle cx="40" cy="47" r="2.5" fill="#D96518"/>
+  <rect x="24" y="60" width="32" height="5" rx="2.5" fill="#026AA7"/>
+</svg>

@@ -1,0 +1,58 @@
+---
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { issueManuals, siteConfig } from '../../lib/catalog-store.ts';
+
+const pageTitle = `2027 机场网络故障排雷手册：订阅失败、终端超时、DNS 污染与 AI 验证排查 · ${siteConfig.site_name}`;
+const pageDescription = `针对机场使用过程中高频出现的订阅更新失败、协议空列表、晚高峰降速、终端 CLI 超时、流量偷跑与 AI 频发人机验证提供系统排障攻略。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/issues/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '故障排查手册' }]}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#D96518]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-md bg-[#D96518] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        {issueManuals.length} 篇高频排障指南
+      </span>
+      <span class="rounded-md border border-[#FAD0B4] bg-[#FFF3EB] px-2.5 py-0.5 font-bold text-[#B54E0B] whitespace-nowrap">
+        自我诊断与快速修复
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 机场连接与故障排雷指南：常见报错诊断与性能优化方案
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      遭遇节点有延迟却打不开网页、开发终端超时或 AI 验证弹窗不断时，不必盲目重装系统，按以下六个高频专题一步步定位症结。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {issueManuals.map((iss) => (
+      <article class="flex flex-col justify-between rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3 hover:border-[#D96518] transition-colors">
+        <div class="space-y-2">
+          <span class="inline-block rounded bg-[#FFF3EB] px-2.5 py-0.5 text-[11px] font-bold text-[#B54E0B] whitespace-nowrap">
+            {iss.category}
+          </span>
+          <h2 class="text-base font-extrabold leading-snug text-[#0E1F33]">
+            <a href={`/issues/${iss.slug}/`} class="hover:text-[#D96518]">{iss.title}</a>
+          </h2>
+          <p class="text-xs leading-relaxed text-[#334E68]">{iss.summary}</p>
+        </div>
+        <a
+          href={`/issues/${iss.slug}/`}
+          class="inline-flex w-fit items-center rounded-md bg-[#D96518] px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#B54E0B]"
+        >
+          查看排障攻略 →
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <DisclosurePanel />
+</SpeedLabShell>

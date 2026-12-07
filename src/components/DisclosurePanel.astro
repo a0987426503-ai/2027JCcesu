@@ -1,0 +1,36 @@
+---
+import { siteConfig } from '../lib/catalog-store.ts';
+---
+
+<section
+  aria-label="实测口径与中立披露说明"
+  class="rounded-xl border border-[#CBD8E6] bg-white p-5 sm:p-6 shadow-xs space-y-4 border-l-4 border-l-[#026AA7]"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4ECF4] pb-3">
+    <h2 class="text-base font-extrabold text-[#0E1F33] whitespace-nowrap">
+      {siteConfig.ui_meta.disclosure_title}
+    </h2>
+    <span class="rounded-full border border-[#9DD1F0] bg-[#E6F3FA] px-2.5 py-0.5 text-[11px] font-bold text-[#014F7D] whitespace-nowrap">
+      2027 独立核算标准
+    </span>
+  </div>
+
+  <div class="grid gap-3 md:grid-cols-2 text-xs leading-relaxed text-[#334E68]">
+    <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3.5 space-y-1">
+      <div class="font-bold text-[#0E1F33] whitespace-nowrap">客观数据依据</div>
+      <p>{siteConfig.disclosure.neutrality_statement}</p>
+    </div>
+    <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3.5 space-y-1">
+      <div class="font-bold text-[#0E1F33] whitespace-nowrap">合作直达披露</div>
+      <p>{siteConfig.disclosure.affiliate_disclosure}</p>
+    </div>
+    <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3.5 space-y-1">
+      <div class="font-bold text-[#0E1F33] whitespace-nowrap">构建期独立演算</div>
+      <p>{siteConfig.disclosure.methodology_note}</p>
+    </div>
+    <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3.5 space-y-1">
+      <div class="font-bold text-[#0E1F33] whitespace-nowrap">本地实测优先</div>
+      <p>{siteConfig.disclosure.no_fabrication_policy}</p>
+    </div>
+  </div>
+</section>

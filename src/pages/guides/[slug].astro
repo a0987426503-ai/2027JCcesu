@@ -1,0 +1,65 @@
+---
+import ArticleEssayView from '../../components/ArticleEssayView.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { combinedGuides, findGuideBySlug, siteConfig } from '../../lib/catalog-store.ts';
+import { toApexUrl } from '../../lib/domain-anchor.ts';
+
+export function getStaticPaths() {
+  return combinedGuides.map((g) => ({
+    params: { slug: g.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const found = findGuideBySlug(slug ?? '');
+if (!found) {
+  throw new Error(`未找到指南文章: ${slug}`);
+}
+
+const { doc, kind } = found;
+const related = combinedGuides
+  .filter((x) => x.slug !== doc.slug)
+  .slice(0, 4)
+  .map((x) => ({
+    title: x.doc.title,
+    href: `/guides/${x.slug}/`,
+    category: x.doc.category,
+  }));
+
+const articleSchema = [
+  {
+    '@type': 'Article',
+    headline: doc.title,
+    description: doc.summary,
+    dateModified: doc.updated_at,
+    datePublished: doc.updated_at,
+    mainEntityOfPage: toApexUrl(`/guides/${doc.slug}/`),
+    author: { '@type': 'Organization', name: siteConfig.site_name },
+  },
+];
+---
+
+<SpeedLabShell
+  title={`${doc.title} · ${siteConfig.site_name}`}
+  description={doc.summary}
+  canonicalPath={`/guides/${doc.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '测速与选型指南', href: '/guides/' },
+    { label: doc.category },
+  ]}
+  anchorLinks={doc.sections.map((s, idx) => ({
+    id: `art-sec-${idx + 1}`,
+    label: `第 ${idx + 1} 节`,
+  }))}
+  schemas={articleSchema}
+>
+  <ArticleEssayView
+    doc={doc}
+    groupLabel={kind === 'deep' ? '2027 深度测速策略' : '2027 测速实战教程'}
+    backHref="/guides/"
+    backLabel="返回指南总览"
+    relatedItems={related}
+  />
+</SpeedLabShell>

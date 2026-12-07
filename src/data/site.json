@@ -1,0 +1,32 @@
+{
+  "site_id": "jichangcesu-2027-lab",
+  "site_name": "2027机场测速",
+  "site_tagline": "2027 机场推荐与晚高峰实测测速实验室：IEPL 专线延迟核验、三梯队稳健评级、单 GB 性价比精算与客户端分流教程",
+  "domain": "2027jichangcesu.top",
+  "base_url": "https://2027jichangcesu.top",
+  "language": "zh-CN",
+  "default_year": 2027,
+  "edition_label": "2027 实测基准版",
+  "data_updated_at": "2027-01-01",
+  "shuffle_seed": 202783,
+  "telegram": {
+    "handle": "@swbl1100",
+    "url": "https://t.me/swbl1100",
+    "label": "Telegram 测速校对与投稿"
+  },
+  "ui_meta": {
+    "nav_home_label": "首页",
+    "nav_ranking_label": "机场排行",
+    "hero_kicker": "2027 机场推荐与晚高峰测速基准站",
+    "champion_heading": "#1 测速领跑标杆 · 环球梯",
+    "champion_subheading": "经 IEPL 跨境物理专线底座、轻量化 VLESS 协议与月/年付透明价格结构多维核验位列首位",
+    "disclosure_title": "实测口径与中立披露说明"
+  },
+  "disclosure": {
+    "neutrality_statement": "2027机场测速依托各服务商公开披露的周期价格、配额容量、IEPL/IPLC 专线架构、现代协议支持及连续运维年份进行统一核验，客观呈现不同线路的实际适用边界。",
+    "affiliate_disclosure": "站内官网直达按钮包含合作追踪参数，通过链接完成订阅可能为本站带来维护支持，但所有评分模型、三梯队分级与排序运算均独立执行。",
+    "methodology_note": "在售家数、月付门槛中位数、单 GB 折算单价、四维评分与第一/二/三梯队归属均于构建阶段基于同一数据源自动核算。",
+    "no_fabrication_policy": "节点实时吞吐速率、并发设备限制以及跨区流媒体与 AI 工具连通表现，请一律以服务商控制面板实时说明与本地月付晚高峰验线为准。",
+    "footer_disclaimer": "本站仅提供公开跨境网络传输架构的测速方法论、协议配置指导与选型对比参考，不直接搭建或运营任何网络接入节点。"
+  }
+}

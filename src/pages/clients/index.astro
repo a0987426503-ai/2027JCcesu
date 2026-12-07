@@ -1,0 +1,58 @@
+---
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { clientManuals, siteConfig } from '../../lib/catalog-store.ts';
+
+const pageTitle = `2027 主流客户端配置与分流教程：Clash Verge、小火箭、sing-box、v2rayN · ${siteConfig.site_name}`;
+const pageDescription = `涵盖 2027 年 Windows、macOS、iOS 与 Android 六大主流开源与生态客户端订阅导入、真连接测速校准、虚拟网卡接管及省电按需设置指南。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/clients/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '客户端配置手册' }]}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#117A54]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-md bg-[#117A54] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        {clientManuals.length} 款核心客户端手册
+      </span>
+      <span class="rounded-md border border-[#9DD1F0] bg-[#E6F3FA] px-2.5 py-0.5 font-bold text-[#014F7D] whitespace-nowrap">
+        桌面与移动全平台覆盖
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 机场客户端分流与测速配置指南：桌面端及移动端调优手册
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      配合稳定高效的专线订阅，选择匹配操作系统且维护活跃的现代客户端内核至关重要。点击下方对应工具手册即可学习订阅安全导入、真连接测速校准与规则覆写技巧。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {clientManuals.map((c) => (
+      <article class="flex flex-col justify-between rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3 hover:border-[#117A54] transition-colors">
+        <div class="space-y-2">
+          <span class="inline-block rounded bg-[#E7F6F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0B593D] whitespace-nowrap">
+            {c.category}
+          </span>
+          <h2 class="text-base font-extrabold leading-snug text-[#0E1F33]">
+            <a href={`/clients/${c.slug}/`} class="hover:text-[#117A54]">{c.title}</a>
+          </h2>
+          <p class="text-xs leading-relaxed text-[#334E68]">{c.summary}</p>
+        </div>
+        <a
+          href={`/clients/${c.slug}/`}
+          class="inline-flex w-fit items-center rounded-md bg-[#117A54] px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#0B593D]"
+        >
+          查看配置教程 →
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <DisclosurePanel />
+</SpeedLabShell>

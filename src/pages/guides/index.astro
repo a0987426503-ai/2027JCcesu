@@ -1,0 +1,86 @@
+---
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { deepGuides, practiceTutorials, siteConfig } from '../../lib/catalog-store.ts';
+
+const pageTitle = `2027 机场测速策略与实测指南：选型方法论、晚高峰验线与双线容灾 · ${siteConfig.site_name}`;
+const pageDescription = `汇总 ${deepGuides.length + practiceTutorials.length} 篇 2027 机场推荐与晚高峰实测技术文档，系统讲解 IEPL 专线底层原理、现代协议对比、单 GB 计价模型与双线热备策略。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/guides/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '测速与选型指南' }]}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#026AA7]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-md bg-[#026AA7] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        {deepGuides.length + practiceTutorials.length} 篇纯干货指南
+      </span>
+      <span class="rounded-md border border-[#9DD1F0] bg-[#E6F3FA] px-2.5 py-0.5 font-bold text-[#014F7D] whitespace-nowrap">
+        测速方法论与多端实战
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 机场推荐与实测测速指南：架构原理、验线流程与协议调优
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      专注于网络工程原理与实测方法拆解，不夹杂商业营销推广，帮您看清专线路由差异、学会自己辨别晚高峰真实带宽稳定性与核算周期成本。
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-lg font-extrabold text-[#0E1F33]">一、测速方法论与底层架构解析（{deepGuides.length} 篇）</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      {deepGuides.map((g) => (
+        <article class="flex flex-col justify-between rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3 hover:border-[#026AA7] transition-colors">
+          <div class="space-y-2">
+            <span class="inline-block rounded bg-[#E6F3FA] px-2 py-0.5 text-[11px] font-bold text-[#014F7D] whitespace-nowrap">
+              {g.category}
+            </span>
+            <h3 class="text-base font-extrabold leading-snug text-[#0E1F33]">
+              <a href={`/guides/${g.slug}/`} class="hover:text-[#026AA7]">{g.title}</a>
+            </h3>
+            <p class="text-xs leading-relaxed text-[#334E68]">{g.summary}</p>
+          </div>
+          <a
+            href={`/guides/${g.slug}/`}
+            class="inline-flex w-fit items-center rounded-md bg-[#026AA7] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#014F7D]"
+          >
+            阅读全文 →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-lg font-extrabold text-[#0E1F33]">二、晚高峰验线与跨端实战操作（{practiceTutorials.length} 篇）</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      {practiceTutorials.map((t) => (
+        <article class="flex flex-col justify-between rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3 hover:border-[#117A54] transition-colors">
+          <div class="space-y-2">
+            <span class="inline-block rounded bg-[#E7F6F0] px-2 py-0.5 text-[11px] font-bold text-[#0B593D] whitespace-nowrap">
+              {t.category}
+            </span>
+            <h3 class="text-base font-extrabold leading-snug text-[#0E1F33]">
+              <a href={`/guides/${t.slug}/`} class="hover:text-[#117A54]">{t.title}</a>
+            </h3>
+            <p class="text-xs leading-relaxed text-[#334E68]">{t.summary}</p>
+          </div>
+          <a
+            href={`/guides/${t.slug}/`}
+            class="inline-flex w-fit items-center rounded-md bg-[#117A54] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#0B593D]"
+          >
+            阅读教程 →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <DisclosurePanel />
+</SpeedLabShell>

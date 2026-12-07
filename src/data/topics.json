@@ -1,0 +1,74 @@
+[
+  {
+    "id": "topic-budget",
+    "slug": "budget",
+    "title": "2027 便宜机场推荐专题：低门槛月付测速与轻量高性价比优选",
+    "keyword_level": 4,
+    "target_keywords": ["便宜机场推荐", "好用机场推荐", "机场推荐 2027"],
+    "summary": "汇总低起步月付门槛、方便新用户开展本地晚高峰真连接测速的性价比方案，兼顾初装试错成本与单位流量实惠度。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-annual",
+    "slug": "annual",
+    "title": "2027 年付机场推荐专题：长持降本折算与月重置稳健优选",
+    "keyword_level": 4,
+    "target_keywords": ["2027 机场推荐", "稳定机场推荐", "机场优惠码"],
+    "summary": "拆解年度订阅折合月均花费，明确区分每月定期重置与整年共享总量模型，帮助已验线用户锁定高经济性长持套餐。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-iepl",
+    "slug": "iepl",
+    "title": "2027 专线机场推荐专题：IEPL / IPLC 晚高峰低抖动实测之选",
+    "keyword_level": 5,
+    "target_keywords": ["专线机场推荐", "稳定机场推荐", "高速机场推荐"],
+    "summary": "聚焦配备 IEPL 或 IPLC 企业级物理专线的稳态服务商，重点保障晚间高并发时段连通率与极低重传波动。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-non-expiring",
+    "slug": "non-expiring",
+    "title": "2027 不限时流量包机场推荐：按量买断与热备容灾通道",
+    "keyword_level": 4,
+    "target_keywords": ["好用机场推荐", "靠谱机场推荐", "备用机场推荐"],
+    "summary": "梳理提供永不过期按量流量包的专线品牌，消除月度重置清零浪费，适配低频使用及主备双线热备切换。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-high-traffic",
+    "slug": "high-traffic",
+    "title": "2027 高速大流量机场推荐专题：4K 超清影音与研发同步优选",
+    "keyword_level": 4,
+    "target_keywords": ["高速机场推荐", "好用机场推荐", "专线机场推荐"],
+    "summary": "面向高码率流媒体、镜像仓库拉取与多设备共享场景，优选月度充沛流量池与超低单 GB 成本方案。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-veteran",
+    "slug": "veteran",
+    "title": "2027 老牌机场推荐专题：跨周期连续稳健交付靠谱精选",
+    "keyword_level": 5,
+    "target_keywords": ["老牌机场推荐", "靠谱机场推荐", "稳定机场推荐"],
+    "summary": "甄选跨越多个年度平稳运营的老牌机场服务商，历经多轮跨境链路波动仍维持扎实调度与售后水准。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-trojan",
+    "slug": "trojan",
+    "title": "2027 现代协议机场推荐专题：VLESS 与 Trojan 开源全端适配",
+    "keyword_level": 4,
+    "target_keywords": ["2027 机场推荐", "好用机场推荐", "靠谱机场推荐"],
+    "summary": "精选原生兼容 VLESS 或 Trojan 低开销现代加密协议的机场服务商，确保桌面及移动端主流内核无缝导入测速。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-backup",
+    "slug": "backup",
+    "title": "2027 主备双线机场推荐专题：异构协议容灾与稳态切换方案",
+    "keyword_level": 4,
+    "target_keywords": ["稳定机场推荐", "靠谱机场推荐", "机场推荐"],
+    "summary": "搭配低门槛月付试线与不限时备用流量包，帮助跨境办公与研发人群构建不断流双线热备机制。",
+    "updated_at": "2027-01-01"
+  }
+]

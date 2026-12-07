@@ -1,0 +1,127 @@
+---
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { siteConfig } from '../../lib/catalog-store.ts';
+
+const pageTitle = `站内速查检索：搜机场名称、优惠码、专线协议与教程 · ${siteConfig.site_name}`;
+const pageDescription = `支持即时检索 ${siteConfig.site_name} 收录的全部机场品牌、1v1 对比、场景专题及 24 篇客户端配置与故障排查攻略。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/search/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '站内检索' }]}
+  noindex={true}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#026AA7]">
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 机场测速全站内容即时检索
+    </h1>
+    <p class="text-sm text-[#334E68]">
+      输入品牌名（如环球梯）、协议名（如 VLESS、Trojan）、优惠码或客户端名称（如 Clash Verge、Shadowrocket），立即定位站内详情与教程。
+    </p>
+
+    <form id="cesu-search-form" action="/search/" method="get" role="search" class="flex flex-wrap gap-2">
+      <label for="cesu-search-input" class="sr-only">输入检索关键词</label>
+      <input
+        id="cesu-search-input"
+        type="search"
+        name="q"
+        placeholder="输入关键词，例如：环球梯 / IEPL / Shadowrocket / 优惠码..."
+        class="min-w-0 flex-1 rounded-lg border border-[#CBD8E6] bg-[#F6F9FC] px-4 py-2.5 text-sm text-[#0E1F33] placeholder-[#627D98] focus:border-[#026AA7] focus:bg-white focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="cursor-pointer rounded-lg bg-[#026AA7] px-5 py-2.5 text-sm font-extrabold text-white whitespace-nowrap hover:bg-[#014F7D]"
+      >
+        即时检索
+      </button>
+    </form>
+  </section>
+
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4">
+    <div class="flex items-center justify-between border-b border-[#E4ECF4] pb-2.5">
+      <h2 class="text-base font-extrabold text-[#0E1F33]">匹配结果</h2>
+      <span id="cesu-search-stat" class="font-mono text-xs text-[#627D98] whitespace-nowrap">
+        加载检索索引中...
+      </span>
+    </div>
+    <div id="cesu-search-results" class="grid gap-3 md:grid-cols-2"></div>
+  </section>
+</SpeedLabShell>
+
+<script is:inline>
+  (() => {
+    const input = document.getElementById('cesu-search-input');
+    const form = document.getElementById('cesu-search-form');
+    const resultsBox = document.getElementById('cesu-search-results');
+    const statBox = document.getElementById('cesu-search-stat');
+    let records = [];
+
+    function render(query) {
+      if (!resultsBox || !statBox) return;
+      const q = (query || '').trim().toLowerCase();
+      const matched = q
+        ? records.filter((item) => {
+            const hay = `${item.title} ${item.kind} ${item.summary} ${item.keywords || ''}`.toLowerCase();
+            return hay.includes(q);
+          })
+        : records.slice(0, 12);
+
+      statBox.textContent = q ? `共找到 ${matched.length} 条匹配` : `推荐直达（共 ${records.length} 条索引）`;
+      resultsBox.innerHTML = '';
+
+      if (matched.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'col-span-full rounded-lg border border-[#FAD0B4] bg-[#FFF3EB] p-4 text-xs text-[#B54E0B]';
+        empty.textContent = '未找到精确匹配的条目，请尝试缩短关键词或查阅全站导航菜单。';
+        resultsBox.appendChild(empty);
+        return;
+      }
+
+      matched.slice(0, 24).forEach((item) => {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.className = 'rounded-lg border border-[#CBD8E6] bg-[#F6F9FC] p-4 space-y-1.5 transition-colors hover:border-[#026AA7] hover:bg-white';
+
+        const badge = document.createElement('div');
+        badge.className = 'text-[11px] font-extrabold text-[#026AA7] whitespace-nowrap';
+        badge.textContent = item.kind;
+
+        const title = document.createElement('div');
+        title.className = 'text-sm font-extrabold text-[#0E1F33]';
+        title.textContent = item.title;
+
+        const summary = document.createElement('p');
+        summary.className = 'text-xs leading-relaxed text-[#334E68]';
+        summary.textContent = item.summary;
+
+        a.append(badge, title, summary);
+        resultsBox.appendChild(a);
+      });
+    }
+
+    fetch('/search-index.json')
+      .then((res) => res.json())
+      .then((data) => {
+        records = Array.isArray(data) ? data : [];
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get('q') || '';
+        if (input && initialQ) input.value = initialQ;
+        render(initialQ);
+      })
+      .catch(() => {
+        if (statBox) statBox.textContent = '检索索引暂不可用';
+      });
+
+    if (input) {
+      input.addEventListener('input', () => render(input.value));
+    }
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        render(input ? input.value : '');
+      });
+    }
+  })();
+</script>

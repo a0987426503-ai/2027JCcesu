@@ -1,0 +1,64 @@
+---
+import ArticleEssayView from '../../components/ArticleEssayView.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { findIssueBySlug, issueManuals, siteConfig } from '../../lib/catalog-store.ts';
+import { toApexUrl } from '../../lib/domain-anchor.ts';
+
+export function getStaticPaths() {
+  return issueManuals.map((i) => ({
+    params: { slug: i.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const doc = findIssueBySlug(slug ?? '');
+if (!doc) {
+  throw new Error(`未找到排障指南: ${slug}`);
+}
+
+const related = issueManuals
+  .filter((x) => x.slug !== doc.slug)
+  .slice(0, 4)
+  .map((x) => ({
+    title: x.title,
+    href: `/issues/${x.slug}/`,
+    category: x.category,
+  }));
+
+const articleSchema = [
+  {
+    '@type': 'Article',
+    headline: doc.title,
+    description: doc.summary,
+    dateModified: doc.updated_at,
+    datePublished: doc.updated_at,
+    mainEntityOfPage: toApexUrl(`/issues/${doc.slug}/`),
+    author: { '@type': 'Organization', name: siteConfig.site_name },
+  },
+];
+---
+
+<SpeedLabShell
+  title={`${doc.title} · ${siteConfig.site_name}`}
+  description={doc.summary}
+  canonicalPath={`/issues/${doc.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '故障排查手册', href: '/issues/' },
+    { label: doc.category },
+  ]}
+  anchorLinks={doc.sections.map((s, idx) => ({
+    id: `art-sec-${idx + 1}`,
+    label: `第 ${idx + 1} 节`,
+  }))}
+  schemas={articleSchema}
+>
+  <ArticleEssayView
+    doc={doc}
+    groupLabel="2027 故障排查攻略"
+    backHref="/issues/"
+    backLabel="返回排障总览"
+    relatedItems={related}
+  />
+</SpeedLabShell>

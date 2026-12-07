@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* 2027机场测速 · 专属配色系统「晴空银雾 × 湖海天青 × 测速信号橙 × 通畅翠绿」 */
+:root {
+  --cs-canvas: #f0f4f8;
+  --cs-surface: #ffffff;
+  --cs-band: #e4ecf4;
+  --cs-band-soft: #f6f9fc;
+  --cs-border: #cbd8e6;
+  --cs-border-strong: #9fb4ca;
+
+  --cs-ink: #0e1f33;
+  --cs-ink-sub: #334e68;
+  --cs-ink-muted: #627d98;
+
+  /* 主色：湖海天青 Lake Azure */
+  --cs-azure: #026aa7;
+  --cs-azure-deep: #014f7d;
+  --cs-azure-soft: #e6f3fa;
+  --cs-azure-line: #9dd1f0;
+
+  /* 强调色：测速信号橙 Signal Persimmon */
+  --cs-signal: #d96518;
+  --cs-signal-deep: #b54e0b;
+  --cs-signal-soft: #fff3eb;
+  --cs-signal-line: #fad0b4;
+
+  /* 通畅校验色：基准翠绿 Benchmark Emerald */
+  --cs-emerald: #117a54;
+  --cs-emerald-deep: #0b593d;
+  --cs-emerald-soft: #e7f6f0;
+  --cs-emerald-line: #a7dfca;
+
+  /* 三梯队区分色调 */
+  --cs-tier1-bg: #e7f6f0;
+  --cs-tier1-fg: #0b593d;
+  --cs-tier1-line: #a7dfca;
+
+  --cs-tier2-bg: #e6f3fa;
+  --cs-tier2-fg: #014f7d;
+  --cs-tier2-line: #9dd1f0;
+
+  --cs-tier3-bg: #fff3eb;
+  --cs-tier3-fg: #b54e0b;
+  --cs-tier3-line: #fad0b4;
+}
+
+@layer base {
+  html {
+    background-color: var(--cs-canvas);
+    color: var(--cs-ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI",
+      system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cs-canvas);
+    color: var(--cs-ink);
+  }
+
+  ::selection {
+    background-color: #cde9f8;
+    color: #014f7d;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cesu-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cesu-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.cesu-table-wrap th,
+.cesu-table-wrap td {
+  vertical-align: middle;
+}
+
+.cesu-rail-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cesu-rail-scroll::-webkit-scrollbar-thumb {
+  background-color: #9fb4ca;
+  border-radius: 9999px;
+}

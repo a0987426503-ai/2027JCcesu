@@ -1,0 +1,351 @@
+---
+import { clientManuals, deepGuides, issueManuals, practiceTutorials, siteConfig } from '../lib/catalog-store.ts';
+import { formatYuan } from '../lib/format-utils.ts';
+import { championEntry, getPortalSummary } from '../lib/ranking-engine.ts';
+import type { SectionAnchor } from '../types/speedlab.ts';
+import AffiliateLink from './AffiliateLink.astro';
+
+interface Props {
+  currentPath: string;
+  anchorLinks?: SectionAnchor[];
+}
+
+const { currentPath, anchorLinks = [] } = Astro.props;
+const summary = getPortalSummary();
+---
+
+<aside
+  aria-label="右侧测速诊断工具与导航栏"
+  class="cesu-rail-scroll hidden lg:flex lg:w-[300px] xl:w-[320px] lg:shrink-0 lg:flex-col lg:gap-4 lg:sticky lg:top-[76px] lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto"
+>
+  <!-- 1. 交互式测速诊断与线路匹配微工具 -->
+  <section
+    id="cesu-rail-matcher"
+    class="rounded-xl border border-[#CBD8E6] bg-white p-4 shadow-xs space-y-3 border-t-[3px] border-t-[#D96518]"
+  >
+    <div class="flex items-center justify-between border-b border-[#E4ECF4] pb-2">
+      <h2 class="text-xs font-extrabold text-[#0E1F33] whitespace-nowrap">
+        宽带环境测速匹配
+      </h2>
+      <span class="rounded bg-[#FFF3EB] px-2 py-0.5 text-[10px] font-bold text-[#B54E0B] whitespace-nowrap">
+        即时诊断
+      </span>
+    </div>
+
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-semibold text-[#627D98] whitespace-nowrap">
+        1. 本地宽带运营商
+      </div>
+      <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="宽带运营商">
+        <button
+          type="button"
+          data-isp="ct"
+          class="rail-isp-btn cursor-pointer rounded-lg border border-[#026AA7] bg-[#026AA7] px-2 py-1.5 text-[11px] font-bold text-white whitespace-nowrap"
+        >
+          电信宽带
+        </button>
+        <button
+          type="button"
+          data-isp="cu"
+          class="rail-isp-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap"
+        >
+          联通宽带
+        </button>
+        <button
+          type="button"
+          data-isp="cm"
+          class="rail-isp-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap"
+        >
+          移动/校园
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-semibold text-[#627D98] whitespace-nowrap">
+        2. 主要实测用途
+      </div>
+      <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="实测用途">
+        <button
+          type="button"
+          data-use="ai"
+          class="rail-use-btn cursor-pointer rounded-lg border border-[#D96518] bg-[#D96518] px-2 py-1.5 text-[11px] font-bold text-white whitespace-nowrap"
+        >
+          AI 研发办公
+        </button>
+        <button
+          type="button"
+          data-use="video"
+          class="rail-use-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap"
+        >
+          4K 超清流媒体
+        </button>
+        <button
+          type="button"
+          data-use="trial"
+          class="rail-use-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap"
+        >
+          低门槛月付试线
+        </button>
+        <button
+          type="button"
+          data-use="backup"
+          class="rail-use-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap"
+        >
+          不限时主备容灾
+        </button>
+      </div>
+    </div>
+
+    <div class="rounded-lg border border-[#9DD1F0] bg-[#E6F3FA] p-3 text-xs space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold text-[#014F7D] whitespace-nowrap">推荐线路组合</span>
+        <span id="rail-match-tag" class="font-mono text-[11px] font-extrabold text-[#026AA7] whitespace-nowrap">
+          IEPL + VLESS
+        </span>
+      </div>
+      <p id="rail-match-desc" class="text-[11px] leading-relaxed text-[#334E68]">
+        电信晚高峰建议优选 IEPL 企业专线节点，先用环球梯 19 元 120GB 月付实测新加坡/日本洁净出口稳定性。
+      </p>
+      <a
+        id="rail-match-link"
+        href="/recommend/iepl/"
+        class="inline-flex items-center font-bold text-[#014F7D] whitespace-nowrap hover:underline"
+      >
+        查看 IEPL 专线专题 →
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. 本页章节快速定位 -->
+  {anchorLinks.length > 0 && (
+    <section class="rounded-xl border border-[#CBD8E6] bg-white p-4 shadow-xs space-y-2.5">
+      <div class="flex items-center justify-between border-b border-[#E4ECF4] pb-2">
+        <h2 class="text-xs font-extrabold text-[#0E1F33] whitespace-nowrap">本页快速定位</h2>
+        <span class="rounded bg-[#E6F3FA] px-2 py-0.5 font-mono text-[10px] font-bold text-[#026AA7] whitespace-nowrap">
+          {anchorLinks.length} 节
+        </span>
+      </div>
+      <nav aria-label="右侧本页目录" class="flex flex-wrap gap-1.5">
+        {anchorLinks.map((item) => (
+          <a
+            href={`#${item.id}`}
+            class="rounded-md border border-[#CBD8E6] bg-[#F6F9FC] px-2.5 py-1 text-[11px] font-semibold text-[#334E68] whitespace-nowrap transition-colors hover:border-[#026AA7] hover:bg-[#E6F3FA] hover:text-[#014F7D]"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </section>
+  )}
+
+  <!-- 3. 三梯队分布直达与 #1 快捷通道 -->
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-4 shadow-xs space-y-3">
+    <div class="flex items-center justify-between border-b border-[#E4ECF4] pb-2">
+      <h2 class="text-xs font-extrabold text-[#0E1F33] whitespace-nowrap">三梯队实测阵列</h2>
+      <a
+        href="/tier-list/"
+        class="text-[11px] font-bold text-[#026AA7] whitespace-nowrap hover:underline"
+      >
+        完整分级 →
+      </a>
+    </div>
+
+    <div class="space-y-1.5 text-xs">
+      <a
+        href="/tier-list/#tier-one"
+        class="flex items-center justify-between rounded-lg border border-[#A7DFCA] bg-[#E7F6F0] px-3 py-1.5 text-[#0B593D] hover:opacity-90"
+      >
+        <span class="font-bold whitespace-nowrap">第一梯队 · 稳健专线</span>
+        <span class="font-mono font-extrabold whitespace-nowrap">{summary.tierCounts.tier_one} 家</span>
+      </a>
+      <a
+        href="/tier-list/#tier-two"
+        class="flex items-center justify-between rounded-lg border border-[#9DD1F0] bg-[#E6F3FA] px-3 py-1.5 text-[#014F7D] hover:opacity-90"
+      >
+        <span class="font-bold whitespace-nowrap">第二梯队 · 均衡场景</span>
+        <span class="font-mono font-extrabold whitespace-nowrap">{summary.tierCounts.tier_two} 家</span>
+      </a>
+      <a
+        href="/tier-list/#tier-three"
+        class="flex items-center justify-between rounded-lg border border-[#FAD0B4] bg-[#FFF3EB] px-3 py-1.5 text-[#B54E0B] hover:opacity-90"
+      >
+        <span class="font-bold whitespace-nowrap">第三梯队 · 轻量试错</span>
+        <span class="font-mono font-extrabold whitespace-nowrap">{summary.tierCounts.tier_three} 家</span>
+      </a>
+    </div>
+
+    <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3 space-y-2">
+      <div class="flex items-center justify-between text-xs">
+        <a
+          href={`/reviews/${championEntry.provider.slug}/`}
+          class="font-extrabold text-[#0E1F33] whitespace-nowrap hover:text-[#026AA7]"
+        >
+          #1 {championEntry.provider.name}
+        </a>
+        <span class="font-mono text-[11px] font-bold text-[#117A54] whitespace-nowrap">
+          {formatYuan(championEntry.entryMonthlyPrice)}/月起
+        </span>
+      </div>
+      <AffiliateLink
+        href={championEntry.provider.affiliate_url}
+        class="w-full rounded-lg bg-[#026AA7] px-3 py-2 text-xs font-extrabold text-white hover:bg-[#014F7D]"
+      >
+        直达 #1 环球梯官网 →
+      </AffiliateLink>
+    </div>
+  </section>
+
+  <!-- 4. 全站 24 篇测速干货与排障快捷导流 -->
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-4 shadow-xs space-y-2.5">
+    <div class="flex items-center justify-between border-b border-[#E4ECF4] pb-2">
+      <h2 class="text-xs font-extrabold text-[#0E1F33] whitespace-nowrap">24 篇干货与排障速览</h2>
+      <a href="/guides/" class="text-[11px] font-bold text-[#026AA7] whitespace-nowrap hover:underline">
+        全部指南 →
+      </a>
+    </div>
+    <div class="space-y-1 text-[11px]">
+      {deepGuides.slice(0, 2).map((g) => (
+        <a
+          href={`/guides/${g.slug}/`}
+          class="block truncate rounded-md px-2 py-1 font-medium text-[#334E68] whitespace-nowrap hover:bg-[#E6F3FA] hover:text-[#014F7D]"
+          title={g.title}
+        >
+          · {g.title.replace(/^2027\s*/, '')}
+        </a>
+      ))}
+      {practiceTutorials.slice(0, 2).map((t) => (
+        <a
+          href={`/guides/${t.slug}/`}
+          class="block truncate rounded-md px-2 py-1 font-medium text-[#334E68] whitespace-nowrap hover:bg-[#E6F3FA] hover:text-[#014F7D]"
+          title={t.title}
+        >
+          · {t.title.replace(/^2027\s*/, '')}
+        </a>
+      ))}
+      {clientManuals.slice(0, 2).map((c) => (
+        <a
+          href={`/clients/${c.slug}/`}
+          class="block truncate rounded-md px-2 py-1 font-medium text-[#334E68] whitespace-nowrap hover:bg-[#E7F6F0] hover:text-[#0B593D]"
+          title={c.title}
+        >
+          · {c.title.replace(/^2027\s*/, '')}
+        </a>
+      ))}
+      {issueManuals.slice(0, 2).map((iss) => (
+        <a
+          href={`/issues/${iss.slug}/`}
+          class="block truncate rounded-md px-2 py-1 font-medium text-[#334E68] whitespace-nowrap hover:bg-[#FFF3EB] hover:text-[#B54E0B]"
+          title={iss.title}
+        >
+          · {iss.title.replace(/^2027\s*/, '')}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5. Telegram 官方测速校对与商务联系入口 -->
+  <section class="rounded-xl border border-[#026AA7]/30 bg-[#0E1F33] p-4 text-white shadow-xs space-y-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-extrabold text-[#9DD1F0] whitespace-nowrap">
+        {siteConfig.telegram.label}
+      </span>
+      <span class="rounded bg-[#026AA7] px-2 py-0.5 font-mono text-[10px] font-bold text-white whitespace-nowrap">
+        TG 直联
+      </span>
+    </div>
+    <p class="text-[11px] leading-relaxed text-[#CBD8E6]">
+      节点延迟校对、套餐价格勘误或渠道合作咨询，欢迎直接联系官方 Telegram 账号。
+    </p>
+    <a
+      href={siteConfig.telegram.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex w-full items-center justify-between rounded-lg border border-[#9DD1F0]/40 bg-[#17304D] px-3 py-2 text-xs font-extrabold text-white whitespace-nowrap transition-colors hover:border-[#D96518] hover:bg-[#D96518]"
+    >
+      <span class="whitespace-nowrap">Telegram 联系 {siteConfig.telegram.handle}</span>
+      <span class="font-mono text-[11px] whitespace-nowrap">↗</span>
+    </a>
+  </section>
+</aside>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('cesu-rail-matcher');
+    if (!root) return;
+    let isp = 'ct';
+    let use = 'ai';
+
+    const ispLabel = {
+      ct: '电信晚高峰',
+      cu: '联通骨干直入',
+      cm: '移动/校园高墙环境',
+    };
+
+    const useConfig = {
+      ai: {
+        tag: 'IEPL + VLESS',
+        desc: '建议优选企业 IEPL 专线并锁定新加坡或日本洁净节点，避免频繁跨洲切换。先用环球梯 19 元 120GB 月付验线。',
+        href: '/recommend/iepl/',
+        linkText: '查看 IEPL 专线专题 →',
+      },
+      video: {
+        tag: '大流量 + 单线高吞吐',
+        desc: '4K 连续缓冲更看重单连接稳态带宽：可重点对比云界线 22 元 150GB、光速云 28 元 200GB 或环球梯主力方案。',
+        href: '/recommend/high-traffic/',
+        linkText: '查看高速大流量专题 →',
+      },
+      trial: {
+        tag: '低门槛月付试测',
+        desc: '初用检验本地宽带兼容建议控制在 20 元以内月付，例如极连云 9.9 元 60GB、光年梯 18 元或环球梯 19 元。',
+        href: '/recommend/budget/',
+        linkText: '查看便宜月付专题 →',
+      },
+      backup: {
+        tag: '主力 + 不限时热备',
+        desc: '主线选稳健月/年付，备线配飞V 189 元起或梯子云 169 元起不限时流量包，搭配客户端故障转移自动切线。',
+        href: '/recommend/backup/',
+        linkText: '查看主备双线专题 →',
+      },
+    };
+
+    function renderMatch() {
+      const cfg = useConfig[use] || useConfig.ai;
+      const tagEl = document.getElementById('rail-match-tag');
+      const descEl = document.getElementById('rail-match-desc');
+      const linkEl = document.getElementById('rail-match-link');
+      if (tagEl) tagEl.textContent = cfg.tag;
+      if (descEl) descEl.textContent = `${ispLabel[isp]}环境下，${cfg.desc}`;
+      if (linkEl) {
+        linkEl.setAttribute('href', cfg.href);
+        linkEl.textContent = cfg.linkText;
+      }
+    }
+
+    root.querySelectorAll('.rail-isp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        isp = btn.getAttribute('data-isp') || 'ct';
+        root.querySelectorAll('.rail-isp-btn').forEach((b) => {
+          const on = b === btn;
+          b.className = on
+            ? 'rail-isp-btn cursor-pointer rounded-lg border border-[#026AA7] bg-[#026AA7] px-2 py-1.5 text-[11px] font-bold text-white whitespace-nowrap'
+            : 'rail-isp-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap';
+        });
+        renderMatch();
+      });
+    });
+
+    root.querySelectorAll('.rail-use-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        use = btn.getAttribute('data-use') || 'ai';
+        root.querySelectorAll('.rail-use-btn').forEach((b) => {
+          const on = b === btn;
+          b.className = on
+            ? 'rail-use-btn cursor-pointer rounded-lg border border-[#D96518] bg-[#D96518] px-2 py-1.5 text-[11px] font-bold text-white whitespace-nowrap'
+            : 'rail-use-btn cursor-pointer rounded-lg border border-[#CBD8E6] bg-[#F0F4F8] px-2 py-1.5 text-[11px] font-bold text-[#334E68] whitespace-nowrap';
+        });
+        renderMatch();
+      });
+    });
+  })();
+</script>

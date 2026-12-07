@@ -1,0 +1,151 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { siteConfig } from '../../lib/catalog-store.ts';
+import { formatMonthlyStart, formatUnitGb, formatYuan } from '../../lib/format-utils.ts';
+import { evaluatedCatalog, getPortalSummary } from '../../lib/ranking-engine.ts';
+
+const summary = getPortalSummary();
+const pageTitle = `2027 稳定机场推荐三梯队评级：第一梯队、第二梯队与第三梯队分组 · ${siteConfig.site_name}`;
+const pageDescription = `依据专线底座、现代协议兼容、连续运维年限与公开定价清晰度，将 20 家 2027 机场推荐服务商科学划分为第一梯队、第二梯队与第三梯队。`;
+
+const tiers = [
+  {
+    id: 'tier-one',
+    badge: '第一梯队',
+    heading: '第一梯队 · 稳健专线主力优选',
+    borderTop: 'border-t-[#117A54]',
+    badgeClass: 'bg-[#117A54] text-white',
+    note: '综合排名前八核心阵营：全面配备 IEPL/IPLC 跨境专线与现代加密协议，月付及年付规则公开透明，胜任长期开发办公与 4K 观影主力。',
+    items: evaluatedCatalog.filter((e) => e.tierCode === 'tier_one'),
+  },
+  {
+    id: 'tier-two',
+    badge: '第二梯队',
+    heading: '第二梯队 · 均衡场景成长推荐',
+    borderTop: 'border-t-[#026AA7]',
+    badgeClass: 'bg-[#026AA7] text-white',
+    note: '连续跨年度平稳运维至今的进阶与特色品牌：涵盖 BGP 多线兼容、高额度大流量月包及永不过期不限时备线方案。',
+    items: evaluatedCatalog.filter((e) => e.tierCode === 'tier_two'),
+  },
+  {
+    id: 'tier-three',
+    badge: '第三梯队',
+    heading: '第三梯队 · 轻量化试错与弹性核验',
+    borderTop: 'border-t-[#D96518]',
+    badgeClass: 'bg-[#D96518] text-white',
+    note: '2027 新锐上线专线品牌或官网实时动态定价服务商：门槛轻巧友好，适合短周期低压力本地测速与备线观察。',
+    items: evaluatedCatalog.filter((e) => e.tierCode === 'tier_three'),
+  },
+];
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/tier-list/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '三梯队评级' }]}
+  anchorLinks={tiers.map((t) => ({ id: t.id, label: t.badge }))}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#117A54]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-md bg-[#117A54] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        三梯队分级评估
+      </span>
+      <span class="rounded-md border border-[#9DD1F0] bg-[#E6F3FA] px-2.5 py-0.5 font-bold text-[#014F7D] whitespace-nowrap">
+        一梯队 {summary.tierCounts.tier_one} 家 / 二梯队 {summary.tierCounts.tier_two} 家 / 三梯队 {summary.tierCounts.tier_three} 家
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 稳定机场推荐三梯队评级：第一梯队、第二梯队与第三梯队分组总览
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      结合 <strong>稳定机场推荐</strong>、<strong>靠谱机场推荐</strong> 与 <strong>老牌机场推荐</strong> 综合评估准则，按照专线物理底座、现代协议兼容、跨周期交付年限及定价透明度生成三大梯队归属，帮您分层选线。
+    </p>
+  </section>
+
+  {tiers.map((tier) => (
+    <section
+      id={tier.id}
+      class={`scroll-mt-24 rounded-xl border border-[#CBD8E6] bg-white p-5 sm:p-6 shadow-xs space-y-4 border-t-[3px] ${tier.borderTop}`}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4ECF4] pb-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={`rounded-md px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap ${tier.badgeClass}`}>
+              {tier.badge}
+            </span>
+            <h2 class="text-lg font-extrabold text-[#0E1F33] sm:text-xl">{tier.heading}</h2>
+          </div>
+          <p class="text-xs text-[#627D98]">{tier.note}</p>
+        </div>
+        <span class="rounded bg-[#F0F4F8] px-3 py-1 font-mono text-xs font-bold text-[#0E1F33] whitespace-nowrap">
+          共 {tier.items.length} 家
+        </span>
+      </div>
+
+      <div class="grid gap-3.5 md:grid-cols-2">
+        {tier.items.map((item) => (
+          <article class="flex flex-col justify-between rounded-lg border border-[#CBD8E6] bg-[#F6F9FC] p-4 space-y-3 hover:border-[#026AA7] transition-colors">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="rounded bg-[#0E1F33] px-2 py-0.5 font-mono text-xs font-bold text-white whitespace-nowrap">
+                    #{item.effectiveRank}
+                  </span>
+                  <a
+                    href={`/reviews/${item.provider.slug}/`}
+                    class="text-base font-extrabold text-[#0E1F33] hover:text-[#026AA7] whitespace-nowrap"
+                  >
+                    {item.provider.name}
+                  </a>
+                </div>
+                <span class="font-mono text-xs font-extrabold text-[#117A54] whitespace-nowrap">
+                  {item.scoreTotal} 分
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="rounded border border-[#CBD8E6] bg-white px-2 py-0.5 font-semibold text-[#0E1F33] whitespace-nowrap">
+                  {item.lineLabel}
+                </span>
+                <span class="rounded border border-[#CBD8E6] bg-white px-2 py-0.5 text-[#334E68] whitespace-nowrap">
+                  {item.provider.protocols.join('/')}
+                </span>
+                <span class="rounded border border-[#CBD8E6] bg-white px-2 py-0.5 font-mono text-[#334E68] whitespace-nowrap">
+                  {item.provider.launched_year}年
+                </span>
+              </div>
+
+              <p class="text-xs leading-relaxed text-[#334E68]">{item.provider.plans_summary}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4ECF4] pt-2.5 text-xs">
+              <span class="font-mono font-bold text-[#026AA7] whitespace-nowrap">
+                {formatMonthlyStart(item.entryMonthlyPrice)} · {formatUnitGb(item.bestMonthlyUnitCost)}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <a
+                  href={`/reviews/${item.provider.slug}/`}
+                  class="rounded border border-[#CBD8E6] bg-white px-2.5 py-1 text-[11px] font-bold text-[#334E68] whitespace-nowrap hover:border-[#026AA7] hover:text-[#026AA7]"
+                >
+                  评测详情
+                </a>
+                <AffiliateLink
+                  href={item.provider.affiliate_url}
+                  label="直达官网 →"
+                  class="rounded bg-[#026AA7] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#014F7D]"
+                />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <DisclosurePanel />
+</SpeedLabShell>

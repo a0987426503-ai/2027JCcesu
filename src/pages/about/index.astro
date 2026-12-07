@@ -1,0 +1,56 @@
+---
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { siteConfig } from '../../lib/catalog-store.ts';
+import { getPortalSummary } from '../../lib/ranking-engine.ts';
+
+const summary = getPortalSummary();
+const pageTitle = `关于 ${siteConfig.site_name}：2027 机场测速定位、联系入口与数据校对机制`;
+const pageDescription = `了解 ${siteConfig.site_name} 的内容编辑定位、公开资费核验规范以及 Telegram 官方联系与数据校对渠道 ${siteConfig.telegram.handle}。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/about/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于本站' }]}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#026AA7]">
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      关于 {siteConfig.site_name}：专注 2027 晚高峰稳定度核验与高性价比选型参考
+    </h1>
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      {siteConfig.site_tagline}。我们持续整理 {summary.totalBrands} 家在售服务商的 {summary.totalPlans} 档周期资费与架构参数，并辅以 24 篇涵盖测速实操、主流客户端分流调优及故障排查的系统教程，帮助用户省去试错成本，理智选定合适自己的跨境网络传输方案。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    <div class="rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3">
+      <h2 class="text-base font-extrabold text-[#0E1F33]">Telegram 官方联系与数据校对入口</h2>
+      <p class="text-xs leading-relaxed text-[#334E68]">
+        若发现某家服务商最近上调了套餐价格、变更了优惠码规则或您希望补充地方运营商实测反馈与渠道合作接洽，请通过下方官方 Telegram 账号直接联系我们：
+      </p>
+      <a
+        href={siteConfig.telegram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg bg-[#026AA7] px-4 py-2 text-xs font-extrabold text-white whitespace-nowrap hover:bg-[#014F7D]"
+      >
+        <span class="whitespace-nowrap">Telegram 联系 {siteConfig.telegram.handle}</span>
+        <span class="whitespace-nowrap">↗</span>
+      </a>
+    </div>
+
+    <div class="rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3">
+      <h2 class="text-base font-extrabold text-[#0E1F33]">核心内容建设准则</h2>
+      <ul class="space-y-1.5 text-xs text-[#334E68]">
+        <li>• 坚持月付晚高峰先行检验原则，不盲从夸张跑分数字。</li>
+        <li>• 统一采用单 GB 折算与透明评分维度对比同档产品。</li>
+        <li>• 保留全部 24 篇纯干货网络工程文档供免费检索阅读。</li>
+        <li>• 保持全站单一主域与纯净静态输出结构。</li>
+      </ul>
+    </div>
+  </section>
+
+  <DisclosurePanel />
+</SpeedLabShell>

@@ -1,0 +1,81 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { rawTopics, siteConfig } from '../../lib/catalog-store.ts';
+import { getShortTopicLabel } from '../../lib/format-utils.ts';
+import { championEntry, getTopicProviders } from '../../lib/ranking-engine.ts';
+
+const pageTitle = `2027 场景化机场推荐专题中心：按预算、年付、专线与大流量选型 · ${siteConfig.site_name}`;
+const pageDescription = `按便宜月付、年付性价比、IEPL/IPLC 专线、不限时流量包、4K 大流量、老牌稳定、VLESS/Trojan 现代协议与主备容灾八大场景梳理 2027 机场推荐方案。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/recommend/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '场景专题' }]}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#117A54]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-md bg-[#117A54] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        八大场景优选专题
+      </span>
+      <span class="rounded-md border border-[#9DD1F0] bg-[#E6F3FA] px-2.5 py-0.5 font-bold text-[#014F7D] whitespace-nowrap">
+        全专题均以环球梯领跑基准
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 机场推荐场景专题：按预算周期、物理专线与使用习惯精确选型
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      不用在几十家服务商间逐个翻找：直接从您当前最在意的预算门槛、年付省钱幅度、IEPL 跨境专线底座或备用容灾用途切入，即可获取排好顺序的精炼候选名单。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {rawTopics.map((topic) => {
+      const candidates = getTopicProviders(topic.slug);
+      return (
+        <article class="flex flex-col justify-between rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3.5 hover:border-[#117A54] transition-colors">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-[#E7F6F0] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0B593D] whitespace-nowrap">
+                {getShortTopicLabel(topic.slug, topic.title)}
+              </span>
+              <span class="font-mono text-[11px] font-bold text-[#627D98] whitespace-nowrap">
+                入围 {candidates.length} 家
+              </span>
+            </div>
+
+            <h2 class="text-base font-extrabold leading-snug text-[#0E1F33]">
+              <a href={`/recommend/${topic.slug}/`} class="hover:text-[#026AA7]">
+                {topic.title}
+              </a>
+            </h2>
+
+            <p class="text-xs leading-relaxed text-[#334E68]">{topic.summary}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4ECF4] pt-3">
+            <a
+              href={`/recommend/${topic.slug}/`}
+              class="rounded-md bg-[#117A54] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#0B593D]"
+            >
+              进入专题榜单 →
+            </a>
+            <AffiliateLink
+              href={championEntry.provider.affiliate_url}
+              label={`首选 #1 ${championEntry.provider.name}`}
+              class="rounded border border-[#CBD8E6] bg-[#F6F9FC] px-2.5 py-1.5 text-[11px] font-bold text-[#0E1F33] hover:border-[#026AA7]"
+            />
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <DisclosurePanel />
+</SpeedLabShell>

@@ -1,0 +1,103 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DisclosurePanel from '../../components/DisclosurePanel.astro';
+import SpeedLabShell from '../../layouts/SpeedLabShell.astro';
+import { siteConfig } from '../../lib/catalog-store.ts';
+import { formatUnitGb, formatYuan } from '../../lib/format-utils.ts';
+import { getComparePairs } from '../../lib/ranking-engine.ts';
+
+const pairs = getComparePairs();
+const pageTitle = `2027 热门机场 1v1 横向对比中心：同档专线与价格对比 · ${siteConfig.site_name}`;
+const pageDescription = `集中呈现 2027 第一梯队主力机场之间 ${pairs.length} 组同档 1v1 对比评测，拆解月付起步价、年付月均成本、单 GB 单价与专线架构差异。`;
+---
+
+<SpeedLabShell
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/compare/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '1v1 对比' }]}
+>
+  <section class="rounded-xl border border-[#CBD8E6] bg-white p-6 shadow-xs space-y-4 border-t-[3px] border-t-[#D96518]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-md bg-[#D96518] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        {pairs.length} 组同档 1v1 对决
+      </span>
+      <span class="rounded-md border border-[#9DD1F0] bg-[#E6F3FA] px-2.5 py-0.5 font-bold text-[#014F7D] whitespace-nowrap">
+        主力六强两两直面对比
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#0E1F33] sm:text-3xl">
+      2027 机场推荐 1v1 横向实测对比：专线架构、价格门槛与长持选型
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#334E68]">
+      当您在两家定位接近的 <strong>稳定机场推荐</strong> 或 <strong>专线机场推荐</strong> 之间举棋不定时，点击任意一组 1v1 对决卡片即可并排核算入门月付、年付月均花费、单 GB 性价比与协议兼容性。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {pairs.map((pair, idx) => (
+      <article class="flex flex-col justify-between rounded-xl border border-[#CBD8E6] bg-white p-5 shadow-xs space-y-3.5 hover:border-[#D96518] transition-colors">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded bg-[#FFF3EB] px-2 py-0.5 font-mono text-[11px] font-bold text-[#B54E0B] whitespace-nowrap">
+              对比组 #{idx + 1}
+            </span>
+            <span class="text-[11px] font-semibold text-[#627D98] whitespace-nowrap">
+              {pair.left.provider.line_type_raw} vs {pair.right.provider.line_type_raw}
+            </span>
+          </div>
+
+          <h2 class="text-base font-extrabold text-[#0E1F33]">
+            <a href={`/compare/${pair.pairSlug}/`} class="hover:text-[#026AA7]">
+              {pair.left.provider.name} vs {pair.right.provider.name} 2027 对比推荐
+            </a>
+          </h2>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3 space-y-1">
+              <div class="font-extrabold text-[#0E1F33] whitespace-nowrap">
+                #{pair.left.effectiveRank} {pair.left.provider.name}
+              </div>
+              <div class="font-mono text-[#026AA7] whitespace-nowrap">
+                月付 {formatYuan(pair.left.entryMonthlyPrice)} · {formatUnitGb(pair.left.bestMonthlyUnitCost)}
+              </div>
+            </div>
+            <div class="rounded-lg border border-[#E4ECF4] bg-[#F6F9FC] p-3 space-y-1">
+              <div class="font-extrabold text-[#0E1F33] whitespace-nowrap">
+                #{pair.right.effectiveRank} {pair.right.provider.name}
+              </div>
+              <div class="font-mono text-[#117A54] whitespace-nowrap">
+                月付 {formatYuan(pair.right.entryMonthlyPrice)} · {formatUnitGb(pair.right.bestMonthlyUnitCost)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4ECF4] pt-3">
+          <a
+            href={`/compare/${pair.pairSlug}/`}
+            class="rounded-md bg-[#026AA7] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#014F7D]"
+          >
+            查看详细对比 →
+          </a>
+          <div class="flex items-center gap-1.5 text-xs">
+            <AffiliateLink
+              href={pair.left.provider.affiliate_url}
+              label={pair.left.provider.name}
+              class="rounded border border-[#CBD8E6] bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E1F33] hover:border-[#026AA7]"
+            />
+            <AffiliateLink
+              href={pair.right.provider.affiliate_url}
+              label={pair.right.provider.name}
+              class="rounded border border-[#CBD8E6] bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E1F33] hover:border-[#026AA7]"
+            />
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <DisclosurePanel />
+</SpeedLabShell>
